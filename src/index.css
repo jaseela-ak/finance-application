@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Light Theme Variables */
+  --bg-primary: 0 0% 100%;
+  --bg-secondary: 210 40% 98%;
+  --fg-primary: 222 47% 11%;
+  --fg-secondary: 215 16% 47%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 222 47% 11%;
+  
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  
+  --success: 142 71% 45%;
+  --destructive: 0 84% 60%;
+  --warning: 38 92% 50%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+.dark {
+  /* Dark Theme Variables */
+  --bg-primary: 222 47% 11%;
+  --bg-secondary: 222 47% 6%;
+  --fg-primary: 210 40% 98%;
+  --fg-secondary: 215 20% 65%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 213 27% 84%;
+  
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 11%;
+  
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
+  
+  --glass-bg: rgba(15, 23, 42, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: hsl(var(--bg-secondary));
+  color: hsl(var(--fg-primary));
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphism Classes */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+.premium-shadow {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Ant Design Customizations */
+.ant-layout {
+  background: transparent !important;
+}
+
+.ant-layout-sider {
+  background: hsl(var(--bg-primary)) !important;
+  border-right: 1px solid hsl(var(--border)) !important;
+}
+
+.ant-menu {
+  background: transparent !important;
+  border-inline-end: none !important;
+}
+
+.ant-menu-item-selected {
+  background-color: hsl(var(--primary) / 0.1) !important;
+  color: hsl(var(--primary)) !important;
+}
+
+.ant-btn-primary {
+  background: hsl(var(--primary)) !important;
+  box-shadow: 0 4px 14px 0 hsl(var(--primary) / 0.39) !important;
+  border: none !important;
+}
+
+.ant-table {
+  background: transparent !important;
+  color: hsl(var(--fg-primary)) !important;
+}
+
+.ant-table-thead > tr > th {
+  background: hsl(var(--bg-secondary)) !important;
+  color: hsl(var(--fg-secondary)) !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid hsl(var(--border)) !important;
+}
+
+.ant-card {
+  background: hsl(var(--bg-primary)) !important;
+  border-color: hsl(var(--border)) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.ant-modal-content {
+  background: hsl(var(--bg-primary)) !important;
+  color: hsl(var(--fg-primary)) !important;
+}
+
+.ant-input, .ant-input-number, .ant-select-selector {
+  background: hsl(var(--bg-primary)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--fg-primary)) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg-secondary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--fg-secondary) / 0.5);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
